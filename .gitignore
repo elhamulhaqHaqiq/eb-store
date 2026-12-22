@@ -1,0 +1,6 @@
+.env
+storage/installed.lock
+storage/logs/*
+storage/sessions/*
+public/uploads/products/*
+!public/uploads/products/seed-*.svg

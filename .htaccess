@@ -1,0 +1,12 @@
+# Lets you open the project from a normal folder (e.g. XAMPP: http://localhost/eb-store/)
+# For production, point the web-server document root at /public instead.
+Options -Indexes
+<FilesMatch "^\.(env|git)">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|storage|database|bin)(/|$) - [F,L]
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L]
+</IfModule>

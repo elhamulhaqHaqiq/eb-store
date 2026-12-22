@@ -1,0 +1,7 @@
+<div class="toolbar"><div class="tabs"><?php foreach (['pending', 'published', 'hidden'] as $s): ?><a class="<?= $status === $s ? 'on' : '' ?>" href="<?= e(aurl('reviews?status=' . $s)) ?>"><?= e(t('admin.rv_' . $s)) ?></a><?php endforeach; ?></div></div>
+<?php foreach ($items as $r): ?><article class="card review-item"><header><b><?= e($r['author']) ?></b><?= rating_stars((float)$r['rating']) ?><a href="<?= e(url('product/' . $r['slug'])) ?>" target="_blank"><?= e(loc($r, 'name')) ?></a><small><?= e(fdate($r['created_at'], true)) ?></small></header>
+  <?php if ($r['title']): ?><h4><?= e($r['title']) ?></h4><?php endif; ?><p><?= nl2br(e($r['body'])) ?></p>
+  <footer><?php if ($r['status'] !== 'published'): ?><form method="post" action="<?= e(aurl('reviews/' . $r['id'] . '/published')) ?>"><?= csrf_field() ?><button class="btn btn-primary sm"><?= icon('check') ?><?= e(t('admin.publish')) ?></button></form><?php endif; ?>
+    <?php if ($r['status'] !== 'hidden'): ?><form method="post" action="<?= e(aurl('reviews/' . $r['id'] . '/hidden')) ?>"><?= csrf_field() ?><button class="btn btn-soft sm"><?= e(t('admin.hide')) ?></button></form><?php endif; ?>
+    <form method="post" action="<?= e(aurl('reviews/' . $r['id'] . '/delete')) ?>" data-confirm="<?= e(t('common.confirm_delete')) ?>"><?= csrf_field() ?><button class="btn btn-soft sm danger"><?= icon('trash') ?></button></form></footer></article>
+<?php endforeach; if (!$items): ?><p class="muted center"><?= e(t('admin.empty')) ?></p><?php endif; ?>
